@@ -93,8 +93,8 @@ async function addLiquidity() {
   }
 
   // Check non-SOL balances
-  if (!isXMintSol && balanceX.lt(totalXAmount)) throw new Error("Không đủ X token balance");
-  if (!isYMintSol && balanceY.lt(totalYAmount)) throw new Error("Không đủ Y token balance");
+  if (!isXMintSol && balanceX.lt(totalXAmount)) throw new Error("Not enough X token balance");
+  if (!isYMintSol && balanceY.lt(totalYAmount)) throw new Error("Not enough  Y token balance");
 
   const strategy = await getStrategy(dlmmPool);
   console.log("Using strategy:", strategy);

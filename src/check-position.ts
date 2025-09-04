@@ -28,11 +28,11 @@ async function checkPosition() {
     const position = await dlmmPool.getPosition(positionKeypair.publicKey);
 
     if (!position) {
-        console.log("❌ Không tìm thấy position cho NFT này.");
+        console.log("❌Not found position for this NFT.");
         return;
     }
 
-    console.log("✅ Position đã tìm thấy!");
+    console.log("✅ Position found!");
     console.log("Owner:", position.positionData.owner.toString());
     console.log("Bin range:", position.positionData.lowerBinId, "-", position.positionData.upperBinId);
 
@@ -42,7 +42,6 @@ async function checkPosition() {
     const tokenXDecimals = await getMintDecimals(connection, tokenXMint);
     const tokenYDecimals = await getMintDecimals(connection, tokenYMint);
 
-    // Tổng lượng X/Y đang cung cấp
     const totalX = new BN(position.positionData.totalXAmount);
     const totalY = new BN(position.positionData.totalYAmount);
 
